@@ -1,0 +1,13 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OPolicy
+Comment=Password policy auditor & compliance hardening advisor (NIST, CIS, PCI-DSS, PAM, GPO)
+Exec=OPolicy
+Icon=/usr/share/icons/Owl.png
+Terminal=true
+Categories=OPass;
+Keywords=OPolicy;owlsec;security;password;policy;compliance;nist;pci;cis;pam;gpo;
+StartupNotify=true
