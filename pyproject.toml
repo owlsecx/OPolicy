@@ -8,7 +8,7 @@ version = "1.0"
 description = "Password policy auditor and hardening advisor — builds, parses and compares password policies from JSON, PAM, Windows GPO/secedit, AWS IAM and Keycloak, evaluates them against NIST SP 800-63B, CIS and PCI-DSS, and generates remediation"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["password", "policy", "compliance", "nist", "pci", "cis", "pam", "gpo", "owlsec"]
 classifiers = [
