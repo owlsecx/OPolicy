@@ -13,6 +13,7 @@ from .presets import PRESET_NAMES, preset_policy
 from .remediation import PROFILES, _FIX_RENDERERS, banned_list_seed, build_remediation, recommended_policy
 from .render import render_compare, render_list_audit, render_policy, render_recommendations, render_score, render_standard, render_standards_matrix
 from .standards import full_policy_report, resolve_standards
+from .batch_audit import run_policy_batch
 
 # ═══════════════════════════════════════════════════════════════
 # CLI MODE
@@ -80,6 +81,7 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--breach", metavar="FILE", help="breach-pattern summary for a plaintext list")
     parser.add_argument("--company", metavar="WORDS", help="company/org words for pattern detection")
     parser.add_argument("--top", type=int, metavar="N", help="top-N for prefixes/suffixes/masks")
+    parser.add_argument("--batch", metavar="DIR", help="fleet scorecard: audit every policy file in a directory")
     parser.add_argument("--compare", metavar="FILE", help="compare -p policy (A) with this policy (B)")
     parser.add_argument("--fix", metavar="TARGET", nargs="?", const="all",
                         choices=["all"] + list(_FIX_RENDERERS),
@@ -100,6 +102,14 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
         if not 1 <= args.top <= 100:
             parser.error("--top must be 1-100")
         CONFIG["top_n"] = args.top
+
+    # ── fleet batch (independent of a single -p policy) ──
+    if args.batch:
+        try:
+            stds = resolve_standards(args.standard or CONFIG.get("default_standard", "all"))
+        except ValueError as e:
+            print(f"[ERROR] {e}", file=sys.stderr); return 1
+        return run_policy_batch(args.batch, stds, fmt, args.output)
 
     policy, rc = _cli_policy(args.policy, args.text, args.preset)
     if rc:

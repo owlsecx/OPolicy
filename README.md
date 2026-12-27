@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Category-OPass-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OPass"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
 <p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
@@ -28,6 +28,7 @@ OPolicy is a password-policy auditor and hardening advisor. It builds, parses an
 - Standards engine (NIST, CIS, PCI-DSS, ISO 27001, Microsoft, Google) with per-control results
 - Plaintext password-list auditor with entropy, pattern and compliance analysis
 - Offline breach-pattern detection and policy-to-policy comparison
+- Fleet scorecard: audit every policy file in a directory in one pass (`--batch`) with TXT/CSV/JSON output
 - Remediation generator (pam_pwquality, faillock, GPO, FreeIPA, Keycloak, Okta, AWS IAM) with TXT/CSV/JSON export
 
 
@@ -53,6 +54,7 @@ OPolicy                                  # interactive menu
 OPolicy -p policy.json -s nist,cis
 OPolicy --audit-list passwords.txt --company acme
 OPolicy -p policyA.json --compare policyB.json
+OPolicy --batch /etc/policies/ --format json -o fleet.json   # fleet scorecard
 OPolicy --help
 
 # without installing:

@@ -4,6 +4,7 @@ from __future__ import annotations
 from .deps import sys, time
 from .constants import __website__
 from .interactive import module_about, module_breach, module_builder, module_compare, module_export, module_list_audit, module_parser, module_remediation, module_settings, module_standards
+from .batch_audit import module_batch
 from . import ui
 from .ui import C, banner, clear, color, err, pause, terminal_width, warn
 
@@ -18,6 +19,7 @@ _MENU_ITEMS = [
     ("4", C.CYAN,    "Password-List Audit", "stats, patterns, compliance (plaintext)"),
     ("5", C.CYAN,    "Breach Patterns",     "offline weak-pattern detector"),
     ("6", C.MAGENTA, "Compare Policies",    "diff two policies, show gaps"),
+    ("9", C.MAGENTA, "Fleet Scorecard",     "audit a whole folder of policies"),
     ("7", C.MAGENTA, "Remediation",         "PAM / GPO / Keycloak / IPA / Okta / AWS"),
     ("8", C.BLUE,    "Export Report",       "TXT / CSV / JSON + clipboard"),
     ("S", C.YELLOW,  "Settings",            "standards, top-N, company words ..."),
@@ -32,6 +34,7 @@ _DISPATCH = {
     "4": module_list_audit,
     "5": module_breach,
     "6": module_compare,
+    "9": module_batch,
     "7": module_remediation,
     "8": module_export,
     "S": module_settings,
